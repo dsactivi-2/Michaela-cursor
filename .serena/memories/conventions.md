@@ -1,0 +1,3 @@
+# Conventions
+
+Use `AGENTS.md` as the repository-specific source of truth. Keep conversation state call-local; route n8n calls through `src/michaela/backend.py`; preserve a single idempotent terminal result export and PII-redacted event journal. Never invent records, tariffs, callback slots, bookings, or provider success. Require explicit confirmation and offered-slot validation before booking. Add deterministic tests for behavior changes and never place secrets or real customer PII in source, fixtures, logs, simulations, or docs.

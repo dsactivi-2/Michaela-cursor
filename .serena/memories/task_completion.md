@@ -1,0 +1,3 @@
+# Task completion
+
+Before claiming completion, run the relevant deterministic checks: `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`, and `uv build` for packaging changes. Use `git diff --check` and inspect `git status --short`. Validate LiveKit simulations, SIP, deployments, and n8n contracts separately because offline tests do not prove live integrations. Report every skipped live gate as a gap.

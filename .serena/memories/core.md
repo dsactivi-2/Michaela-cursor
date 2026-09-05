@@ -1,0 +1,3 @@
+# Core
+
+Michaela is StepEnergy's German outbound voice agent built with LiveKit Agents. The entrypoint is `src/agent.py`. Call-scoped domain logic lives in `src/michaela/`: state, validated n8n backend access, PII-redacted events, idempotent result export, configuration, and the workflow plan. Long-lived architecture is documented in `docs/decisions/0001-call-scoped-architecture.md`; the current audit is `docs/current-agent-audit.md`.
