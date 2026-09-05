@@ -157,6 +157,16 @@ def test_simulation_mode_requires_explicit_opt_in(monkeypatch) -> None:
     assert agent._simulation_mode() is True
 
 
+@pytest.mark.asyncio
+async def test_session_end_tolerates_startup_failure_without_session() -> None:
+    class StartupFailureContext:
+        @property
+        def primary_session(self):
+            raise RuntimeError("No AgentSession was started for this job")
+
+    await agent._on_session_end(StartupFailureContext())
+
+
 def test_default_agent_uses_the_rendered_persona_prompt() -> None:
     instance = agent.DefaultAgent(
         '{"VORNAME":"Anna","NACHNAME":"Muster","PLZ":"10115","ORT":"Berlin"}'

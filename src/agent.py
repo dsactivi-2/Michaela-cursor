@@ -2041,7 +2041,11 @@ def _build_llm(settings: AgentSettings):
 
 
 async def _on_session_end(ctx: JobContext) -> None:
-    session = ctx.primary_session
+    try:
+        session = ctx.primary_session
+    except RuntimeError:
+        logger.info("final result skipped: no AgentSession was started")
+        return
     state = getattr(session, "userdata", None) if session is not None else None
     if not isinstance(state, CallState):
         logger.error("final result skipped: missing CallState userdata")
