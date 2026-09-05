@@ -40,6 +40,8 @@ State what is intentionally not recommended yet. Do not prescribe every document
 
 When a repository foundation is warranted, produce a compact plan for the approved scope. Cover repository layout, documentation, commands, CI only when provider and stack are known, and the required verification.
 
+Before generating a root `AGENTS.md`, gather repository-backed inputs: a factual 5–8-line system summary, verified exact commands, the actual folder map, sources of truth, and Linear team details only if Linear is in scope. Do not invent commands, skills, ticket fields, or product claims. Keep volatile status out of `AGENTS.md`; place it in an existing `CONTEXT.md` or a dated decision record instead.
+
 For every candidate skill, MCP server, tool, or integration, read [references/integration-review.md](references/integration-review.md). State purpose, access scope, authentication method without secret values, cost or ownership, configuration location, and lifecycle. Prefer project-local configuration where supported.
 
 ## Phase 3: apply only with authorization
@@ -52,11 +54,13 @@ For an empty or lightly structured repository, use the deterministic baseline sc
 bash .agents/skills/project-bootstrap/scripts/bootstrap-project.sh \
   --name "<project name>" \
   --purpose "<one-sentence purpose>" \
+  --system-summary "<five to eight factual lines>" \
   --stack "<selected stack>" \
+  --command "test=<verified test command>" \
   --apply --confirm
 ```
 
-Run it without `--apply` first. It creates only missing files and never overwrites existing files. Use it only when its baseline matches the approved plan; otherwise make targeted edits.
+Repeat `--command "<label>=<exact command>"` for each supported check. Add `--linear-team "<team>"` only when Linear is approved for the project. Run the script without `--apply` first. It creates only missing files and never overwrites existing files. Use it only when its baseline matches the approved plan; otherwise make targeted edits.
 
 ## Verification
 
