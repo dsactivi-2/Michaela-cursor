@@ -58,3 +58,11 @@ A change is complete only when the relevant deterministic tests pass, Ruff lint
 and format checks pass, `uv build` succeeds for packaging changes, and any
 affected external contract has been validated separately. Report skipped live
 checks as gaps rather than successes.
+
+## EnergyWarm coordination
+
+This project's role is `livekit`. Shared coordination lives in `/Users/activi/Documents/ChatGPT/EnergyWarm Supervisor`. Read `docs/coordination/energywarm/README.md` before cross-stack work; it points to the shared native Linear tracker, accepted contracts and first-session access probe. Write reports only in this project's `docs/coordination/energywarm/reports/`; the supervisor integrates shared decisions. Preserve the existing stack-specific rules above.
+
+## Agent skills
+
+Use `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` and `docs/agents/domain.md` for this project's shared EnergyWarm skill configuration. Local stack instructions and existing architecture documents remain authoritative within their scope.
