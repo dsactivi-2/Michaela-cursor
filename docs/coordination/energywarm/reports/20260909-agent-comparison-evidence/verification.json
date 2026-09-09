@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-09-09T16:55:58.922170+00:00",
+  "status": "PASS_WITH_GAPS",
+  "source_integrity": "PASS: selected source/test/simulation files unchanged since initial inventory",
+  "scope": "Direct user-requested local comparison; no Linear claim or acceptance; no product edits or provider tests.",
+  "original": {
+    "head": "99de8d766f6af275a04c7c8eae652a801b8a366b",
+    "dirty_before_review": true,
+    "pytest": {
+      "passed": 79,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ruff_core": "PASS: src tests",
+    "ruff_format_core": "PASS: 19 files",
+    "ruff_repository": "FAIL: I001 and UP017 in historical VERIFY_LOCAL.py",
+    "ruff_format_repository": "FAIL: same historical file; 173 other files formatted"
+  },
+  "v3": {
+    "head": "43dc9d443d131b0735fd3786ccf9896665e26742",
+    "dirty_before_review": true,
+    "pytest": {
+      "passed": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ruff_core": "PASS: src tests scripts/simulations",
+    "ruff_format_core": "PASS: 29 files",
+    "ruff_repository": "FAIL: I001 and UP017 in historical VERIFY_LOCAL.py",
+    "ruff_format_repository": "FAIL: same historical file; 187 other files formatted"
+  },
+  "shared_repro": {
+    "permission_false_outcome": "interessiert",
+    "permission_false_appointment_kind": "ai",
+    "wrong_person_export": "final result requires an explicit outcome"
+  },
+  "test_isolation": "Existing uv environment, --no-sync --offline; PYTHONDONTWRITEBYTECODE=1; pytest cache disabled; .env loading disabled and socket connection calls blocked by offline_guard.py; temporary test data in /tmp.",
+  "gaps": [
+    "No live STT/LLM/TTS or audio evaluation",
+    "No real n8n/calendar/SIP/provider-failure validation",
+    "No runtime secret/environment or deployed-version comparison",
+    "No new wheel build: packaging not changed",
+    "mypy not configured in either pyproject.toml"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-09-09T17:15:53.955370+00:00",
+  "assessment": "PASS",
+  "role": "livekit",
+  "own_project": "/Users/activi/Documents/ChatGPT/Livekit agent",
+  "supervisor_root": "/Users/activi/Documents/ChatGPT/EnergyWarm Supervisor",
+  "scope": "SETUP_SESSION_FILESYSTEM_ONLY",
+  "codex_thread_id": "01a08728-6fe6-7793-abd8-bc0649c64ff7",
+  "shared_hashes": {
+    "PROJECTS.json": "1ea9a3d63125109a0e6680e161d4b620c32cf728c8353c6ed3d0d0f9d2306c40",
+    "README.md": "93c078ff5c6a0ff9f3389b889360578c99cdb5eaf82a16583c51d5b6beb29273",
+    "PLAN.md": "d3f6ad75327a2963f68e76c48a558b9c26f0f80d5a81b29c19c0fda26afd3f79",
+    "DECISIONS.md": "49d4cb69759fa991fcd45e8b4885c97e98b05b583c0922285692d8ff59f22a15",
+    "CONTRACTS.md": "b7ea219309dd3a99bbce801bcf063f1f622883968844c01a655b17c9d4cd15ae",
+    "OPERATIONS.md": "9d8eb62732df314d9bc7c848a8d521fba2dd8f84facc6cb308859a67e3770db3",
+    "ACCEPTANCE.md": "89a5aaaa3a7a438d63447f6ff12e65e1d949f4daf944cd08517d3b79f9615e0e"
+  },
+  "provider_calls": false,
+  "note": "This proves access only from the executing process/session; it does not grant future sessions access."
+}

@@ -1,0 +1,131 @@
+--- original/src/agent.py
++++ v3/src/agent.py
+@@ -47,6 +47,12 @@
+ from michaela.events import EventJournal
+ from michaela.plan import MICHAELA_COLLECTION_PLAN
+ from michaela.result import export_final_result
++from michaela.simulation import (
++    SimulationRuntime,
++    current_simulation_time,
++    load_case,
++    on_simulation_end,
++)
+ from michaela.state import CallState
+ 
+ logger = logging.getLogger("agent-Michaela")
+@@ -420,7 +426,7 @@
+ 
+ 
+ def _jetzt_berlin() -> tuple[datetime, str]:
+-    now = datetime.now(ZoneInfo("Europe/Berlin"))
++    now = current_simulation_time() or datetime.now(ZoneInfo("Europe/Berlin"))
+     wochentage = (
+         "Montag",
+         "Dienstag",
+@@ -1924,7 +1930,7 @@
+                 von = auto_von
+             if auto_tage and not tage:
+                 tage = auto_tage
+-        if _simulation_mode():
++        if _simulation_mode() and self._state.simulation is None:
+             mark("calendar_skipped", error_class="sim", zeitraum=zeitraum)
+             return (
+                 "Simulation: kein Kalenderzugriff und keine buchbaren Slots. "
+@@ -1957,7 +1963,7 @@
+         """
+ 
+         context.disallow_interruptions()
+-        if _simulation_mode():
++        if _simulation_mode() and self._state.simulation is None:
+             raise ToolError("Simulation: Buchung deaktiviert")
+         try:
+             termin_art = validate_appointment_kind(termin_art)
+@@ -1987,7 +1993,7 @@
+             raise ToolError(str(exc)) from exc
+ 
+     async def _fetch_kunde(self) -> str | None:
+-        if _simulation_mode():
++        if _simulation_mode() and self._state.simulation is None:
+             return '{"error":"simulation","message":"customer lookup disabled"}'
+         try:
+             kunden_id, room = self._state.require_call_binding()
+@@ -2057,6 +2063,9 @@
+         logger.error("final result skipped: missing CallState userdata")
+         return
+     _ACTIVE_JOURNAL.set(state.journal)
++    if state.simulation is not None:
++        await state.simulation.finish(ctx, state)
++        return
+     if _simulation_mode():
+         mark("final_export_skipped", error_class="sim")
+         return
+@@ -2087,15 +2096,37 @@
+         logger.error("final result export failed: %s", exc)
+ 
+ 
+-@server.rtc_session(agent_name="Michaela", on_session_end=_on_session_end)
++@server.rtc_session(
++    agent_name="Michaela",
++    on_session_end=_on_session_end,
++    on_simulation_end=on_simulation_end,
++)
+ async def entrypoint(ctx: JobContext):
+     settings = AgentSettings.from_env()
+-    metadata = VariableTemplater(ctx.job.metadata).variables["metadata"]
++    simulation_context = ctx.simulation_context()
++    if simulation_context is None:
++        raise ValueError("Simulation context missing or invalid; real backend disabled")
++    runtime = None
++    if simulation_context is not None:
++        runtime = SimulationRuntime(
++            load_case(simulation_context.userdata()),
++            str(ctx.job.room.name),
++            str(ctx.job.id),
++        )
++    metadata = (
++        runtime.metadata
++        if runtime
++        else VariableTemplater(ctx.job.metadata).variables["metadata"]
++    )
+     provided_room = str(metadata.get("room") or "").strip()
+     actual_room = str(ctx.job.room.name)
+     metadata["room"] = actual_room
+-    journal = EventJournal(call_id=str(ctx.job.id), log_path=settings.event_log_path)
+-    state = CallState(metadata=dict(metadata), journal=journal)
++    journal = (
++        runtime.journal
++        if runtime
++        else EventJournal(call_id=str(ctx.job.id), log_path=settings.event_log_path)
++    )
++    state = CallState(metadata=dict(metadata), journal=journal, simulation=runtime)
+     _ACTIVE_JOURNAL.set(journal)
+     if provided_room and provided_room != actual_room:
+         mark("metadata_room_mismatch", error_class="security")
+@@ -2162,11 +2193,15 @@
+             source=type(getattr(event, "source", None)).__name__,
+         )
+ 
++    start_options = {"record": True} if runtime else {}
+     await session.start(
++        **start_options,
+         agent=DefaultAgent(
+-            metadata=ctx.job.metadata,
++            metadata=json.dumps(metadata),
+             state=state,
+-            backend=N8nEnergyBackend(settings.backend, utils.http_context.http_session),
++            backend=runtime.backend
++            if runtime
++            else N8nEnergyBackend(settings.backend, utils.http_context.http_session),
+             job_id=str(ctx.job.id),
+         ),
+         room=ctx.room,
+--- original/src/michaela/state.py
++++ v3/src/michaela/state.py
+@@ -53,6 +53,7 @@
+     booked_end: str | None = None
+     final_results: dict[str, Any] | None = None
+     journal: EventJournal | None = None
++    simulation: Any = field(default=None, repr=False, compare=False)
+     _offered_slots: dict[str, AppointmentKind] = field(default_factory=dict, repr=False)
+     _values: dict[str, Any] = field(default_factory=dict, repr=False)
+ 

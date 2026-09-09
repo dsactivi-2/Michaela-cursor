@@ -1,0 +1,125 @@
+{
+  "original": {
+    "lock": {
+      "livekit": "1.1.17",
+      "livekit-agent": "1.0.0",
+      "livekit-agents": "1.8.0",
+      "livekit-api": "1.2.1",
+      "livekit-blingfire": "1.1.0",
+      "livekit-local-inference": "0.2.7",
+      "livekit-plugins-ai-coustics": "0.3.2",
+      "livekit-plugins-noise-cancellation": "0.3.0",
+      "livekit-protocol": "1.1.26"
+    },
+    "hashes": {
+      "src/agent.py": "6cda0192f74bfe4e2c152cbc2d13e751974e1286578d8817d12fcf46f7efe28f",
+      "src/michaela/__init__.py": "89c4c7896d6be45aad30b8ab4dad3b4903448ee9239a0e2f23fe97c1aeb55573",
+      "src/michaela/backend.py": "afb5cfa81d052fe7a679caf58442fd0237d07d1adbefbf016e5263569a904f4a",
+      "src/michaela/config.py": "3c54cac8c6367938f23fcf255fb72d8a82e0bd050f937b6c2684b5a0e1a9681d",
+      "src/michaela/events.py": "3a4e14fd184a7f0d0ec4492c9893a7c64554ec580af295a0e15ed2cc0241c636",
+      "src/michaela/plan.py": "43719e0a96e2174c970100bdb1a275bad310dfb8494022efa84b683371541500",
+      "src/michaela/result.py": "ee139a8f425e12d5ee5a505dd72cab51bfc32ab2d3b50b0eb8f8cf14a444bdb8",
+      "src/michaela/state.py": "b189eae10cb287ec571e4bd97a6cd4bfec9307e06289e2f1eb624ae30c5ca8fc"
+    },
+    "tests_count_files": 9,
+    "tasks": {
+      "MichaelaFieldTask": "81891b2fc54188f00a5e6ae4e3580286f2f098930f4163fcd897872244163037",
+      "IdentitaetTask": "3c90d983cf2bebfa8cfb673d03c9ef814b9966e5b0b66a5ba0067990027f6955",
+      "PermissionTask": "34f22c7cf0432d77d58297af17e8b8b445f2fd5e1ed45a7f58a10ecbcc28969b",
+      "PainTask": "2ae2c6976187710f7c4c72bb9501ada30bbb6562e05ceb824ac292ec0d6fcf87",
+      "EnergieartTask": "76a24935cdddd3a73e5c3fe781d9ade8897351e3b6b9c935bfdf25cde872f6be",
+      "AktuellerVersorgerTask": "3166df8b86dfb3ed3a62694289e736ae5c14327167b79a0ae49c67eec9daaa27",
+      "JahresverbrauchTask": "ff67cd6bb976999afb1fb3c2504894e376f6e961d8d2ac9c46cf73c6b608e0b9",
+      "JahresgrundpreisTask": "c28d58c0fc0d5b0c7a4ab28c18b98cc33c4d95db3bf4280a323f867e25fd38c6",
+      "KwhPreisTask": "7621d75c4e26fa6336c856009ab7c084db32badd11167d5f5adaca987468379c",
+      "ZaehlernummerTask": "732efef0df59d3f4571771292475c0da580271de24be6aee75c8a33a4328fc22",
+      "OutcomeTask": "6740d21c7b2226e3a7e27f32c101872566a90ff6c78a58327920322bb8293f13",
+      "NeinArtTask": "6d722125adbc7223ea54b0b5cb435210d34752d6ae388b4897e6760814c1517f",
+      "GrundTask": "37c10605f8fe9769b69a690a4e8c641ea77118a6c32d2d4d900877eba28cc2cb",
+      "TerminArtTask": "86e7e97201f65c9118dd41cf5db4cb36631432f553cd637ba06215a754768a1e",
+      "TerminStartTask": "3bc1251ef69886bfdcdd56bef0030cd20623c4c5fe3ab9e0ee5a7dd3bf6ba77f",
+      "TerminEndeTask": "162a034dd9649da36f0f858d7ddabab11bc241676e2b493b4aae01e3b003fffc"
+    },
+    "source_preservation": "PASS",
+    "pytest": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "79",
+        "time": "1.211",
+        "timestamp": "2026-09-09T19:16:40.029385+02:00",
+        "hostname": "MacBook-Pro-von-Denis-2.local"
+      }
+    ],
+    "manifest_sha256": {
+      "uv.lock": "85149eef5b4df65c1609fd58537d22199f91574ebfc1df02ca2c3062816468f8",
+      "pyproject.toml": "6c2f5c801bbd8e3af9861d3d9f6098026e5c5bd85f8403ebb052d5a03e00d55f"
+    }
+  },
+  "v3": {
+    "lock": {
+      "livekit": "1.1.15",
+      "livekit-agent": "1.0.0",
+      "livekit-agents": "1.7.1",
+      "livekit-api": "1.2.1",
+      "livekit-blingfire": "1.1.0",
+      "livekit-local-inference": "0.2.7",
+      "livekit-plugins-ai-coustics": "0.3.1",
+      "livekit-plugins-noise-cancellation": "0.3.0",
+      "livekit-protocol": "1.1.26"
+    },
+    "hashes": {
+      "src/agent.py": "e01a76290ace4fd98a9e2a857ab39dfcce8cfcdea22db43119031c0fabeb7555",
+      "src/michaela/__init__.py": "89c4c7896d6be45aad30b8ab4dad3b4903448ee9239a0e2f23fe97c1aeb55573",
+      "src/michaela/backend.py": "afb5cfa81d052fe7a679caf58442fd0237d07d1adbefbf016e5263569a904f4a",
+      "src/michaela/call_control.py": "697e9f952fb88bc003ff7e8a8957c17ff9487ad6a677a4329805255186355a36",
+      "src/michaela/config.py": "3c54cac8c6367938f23fcf255fb72d8a82e0bd050f937b6c2684b5a0e1a9681d",
+      "src/michaela/events.py": "3a4e14fd184a7f0d0ec4492c9893a7c64554ec580af295a0e15ed2cc0241c636",
+      "src/michaela/plan.py": "43719e0a96e2174c970100bdb1a275bad310dfb8494022efa84b683371541500",
+      "src/michaela/result.py": "ee139a8f425e12d5ee5a505dd72cab51bfc32ab2d3b50b0eb8f8cf14a444bdb8",
+      "src/michaela/simulation.py": "26a333c086af4c27cf3d6f8c7a7d3a76b0afd5d6819a9333ac44d7fa3c4bbc0b",
+      "src/michaela/state.py": "9f188bd312ddfda5751d8d2f770c54b0d6cd25371eb999d5e1a40b531fde79eb"
+    },
+    "tests_count_files": 12,
+    "tasks": {
+      "MichaelaFieldTask": "81891b2fc54188f00a5e6ae4e3580286f2f098930f4163fcd897872244163037",
+      "IdentitaetTask": "3c90d983cf2bebfa8cfb673d03c9ef814b9966e5b0b66a5ba0067990027f6955",
+      "PermissionTask": "34f22c7cf0432d77d58297af17e8b8b445f2fd5e1ed45a7f58a10ecbcc28969b",
+      "PainTask": "2ae2c6976187710f7c4c72bb9501ada30bbb6562e05ceb824ac292ec0d6fcf87",
+      "EnergieartTask": "76a24935cdddd3a73e5c3fe781d9ade8897351e3b6b9c935bfdf25cde872f6be",
+      "AktuellerVersorgerTask": "3166df8b86dfb3ed3a62694289e736ae5c14327167b79a0ae49c67eec9daaa27",
+      "JahresverbrauchTask": "ff67cd6bb976999afb1fb3c2504894e376f6e961d8d2ac9c46cf73c6b608e0b9",
+      "JahresgrundpreisTask": "c28d58c0fc0d5b0c7a4ab28c18b98cc33c4d95db3bf4280a323f867e25fd38c6",
+      "KwhPreisTask": "7621d75c4e26fa6336c856009ab7c084db32badd11167d5f5adaca987468379c",
+      "ZaehlernummerTask": "732efef0df59d3f4571771292475c0da580271de24be6aee75c8a33a4328fc22",
+      "OutcomeTask": "6740d21c7b2226e3a7e27f32c101872566a90ff6c78a58327920322bb8293f13",
+      "NeinArtTask": "6d722125adbc7223ea54b0b5cb435210d34752d6ae388b4897e6760814c1517f",
+      "GrundTask": "37c10605f8fe9769b69a690a4e8c641ea77118a6c32d2d4d900877eba28cc2cb",
+      "TerminArtTask": "86e7e97201f65c9118dd41cf5db4cb36631432f553cd637ba06215a754768a1e",
+      "TerminStartTask": "3bc1251ef69886bfdcdd56bef0030cd20623c4c5fe3ab9e0ee5a7dd3bf6ba77f",
+      "TerminEndeTask": "162a034dd9649da36f0f858d7ddabab11bc241676e2b493b4aae01e3b003fffc"
+    },
+    "source_preservation": "PASS",
+    "pytest": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "132",
+        "time": "1.428",
+        "timestamp": "2026-09-09T19:16:40.041913+02:00",
+        "hostname": "MacBook-Pro-von-Denis-2.local"
+      }
+    ],
+    "manifest_sha256": {
+      "uv.lock": "d903912c5474fd8de0bf1a6d96013b534bfca64d39ed016a13e8e548b241925c",
+      "pyproject.toml": "d6a6a4cdf3c3bdaec830e4c5ea5c703123ecdd64989f7bc14fe71278f2c690af"
+    }
+  },
+  "runtime_original_agents": "1.8.0",
+  "tasks_equal": true,
+  "verified_at": "2026-09-09T17:17:12.574753+00:00"
+}

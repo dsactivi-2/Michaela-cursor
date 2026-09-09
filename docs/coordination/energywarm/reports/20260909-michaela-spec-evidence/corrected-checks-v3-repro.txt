@@ -1,0 +1,1 @@
+{"permission_false_outcome": "interessiert", "permission_false_appointment_kind": "ai", "wrong_person_export": "final result requires an explicit outcome"}

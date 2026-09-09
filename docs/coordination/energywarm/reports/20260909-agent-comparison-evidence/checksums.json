@@ -1,0 +1,9 @@
+{
+  "repro.py": "d265f858b039483ee98ec4f7ca48a92107115e5029f187df4a9f1f651f065f6a",
+  "tests-0.xml": "6ce69c3cfa6e0abaaa2e658da68f5f15cbc08e212145010127b9461bb1db79af",
+  "tests-1.xml": "b882ff7ded46a9463ea1345614bea8a66402634bc6cb9b3e739bc18272449fd6",
+  "offline_guard.py": "354fd27e27e084fd3e91b32cfd0971c58722bc6949edbc05bd9526516ef6c8bd",
+  "manifest.json": "2b9ffc53e407894b8e1ac4620d8312820479ff32cee89548d0a84cd759d7f63d",
+  "verification.json": "f6184becf1251adfd8a3e7e3a1248ffbfcc6964d72dd8cdc4267cd82dd00c223",
+  "source.diff": "cc9746eb498ea17496d82175dc855a809b2e1292465badda6314b4432906fc03"
+}

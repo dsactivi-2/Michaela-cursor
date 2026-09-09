@@ -1,0 +1,44 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> docs/audits/reconciliation/2026-09-05T220358Z/VERIFY_LOCAL.py:3:1
+  |
+1 |   """Verify this local comparison package without importing product code or networking."""
+2 |
+3 | / import hashlib
+4 | | import json
+5 | | import re
+6 | | from datetime import datetime, timezone
+7 | | from pathlib import Path
+8 | | from urllib.parse import unquote
+  | |________________________________^
+help: Organize imports
+   |
+9  |
+   -
+10 | HERE = Path(__file__).resolve().parent
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> docs/audits/reconciliation/2026-09-05T220358Z/VERIFY_LOCAL.py:201:65
+    |
+199 |             'sha256': digest(HERE/name)}
+200 |            for name in ('COMPARISON.md', 'RECONCILIATION.json', 'NEXT_STEPS.md', 'VERIFY_LOCAL.py')]
+201 | report = {'schema_version': '1.0.0', 'checked_at': datetime.now(timezone.utc).isoformat(),
+    |                                                                 ^^^^^^^^^^^^
+202 |           'artifact_checks_status': 'PASS' if not errors else 'FAIL',
+203 |           'overall_assessment': 'PASS_WITH_GAPS' if not errors else 'FAIL',
+    |
+help: Convert to `datetime.UTC` alias
+    |
+5   | import re
+    - from datetime import datetime, timezone
+6   + from datetime import datetime, timezone, UTC
+7   | from pathlib import Path
+--------------------------------------------------------------------------------
+200 |            for name in ('COMPARISON.md', 'RECONCILIATION.json', 'NEXT_STEPS.md', 'VERIFY_LOCAL.py')]
+    - report = {'schema_version': '1.0.0', 'checked_at': datetime.now(timezone.utc).isoformat(),
+201 + report = {'schema_version': '1.0.0', 'checked_at': datetime.now(UTC).isoformat(),
+202 |           'artifact_checks_status': 'PASS' if not errors else 'FAIL',
+    |
+
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.

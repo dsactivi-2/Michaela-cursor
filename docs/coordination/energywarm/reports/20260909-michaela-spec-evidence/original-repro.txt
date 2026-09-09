@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/activi/Documents/ChatGPT/Livekit agent/docs/coordination/energywarm/reports/20260909-agent-comparison-evidence/repro.py", line 7, in <module>
+    from src import agent
+ModuleNotFoundError: No module named 'src'

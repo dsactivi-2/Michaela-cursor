@@ -1,0 +1,639 @@
+unformatted: File would be reformatted
+   --> docs/audits/reconciliation/2026-09-05T220358Z/VERIFY_LOCAL.py:12:24
+    |
+11  | HERE = Path(__file__).resolve().parent
+    - DOCUMENT_PATH = HERE / 'RECONCILIATION.json'
+    - REPORT_PATH = HERE / 'VALIDATION.json'
+12  + DOCUMENT_PATH = HERE / "RECONCILIATION.json"
+13  + REPORT_PATH = HERE / "VALIDATION.json"
+14  | errors = []
+--------------------------------------------------------------------------------
+19  | def check(name, condition, detail=None):
+    -     checks.append({'check': name, 'status': 'PASS' if condition else 'FAIL', 'detail': detail})
+20  +     checks.append(
+21  +         {"check": name, "status": "PASS" if condition else "FAIL", "detail": detail}
+22  +     )
+23  |     if not condition:
+--------------------------------------------------------------------------------
+35  |             if key in value:
+    -                 raise ValueError(f'Duplicate JSON key: {key}')
+36  +                 raise ValueError(f"Duplicate JSON key: {key}")
+37  |             value[key] = item
+38  |         return value
+39  |
+    -     return json.loads(path.read_text(), object_pairs_hook=unique_pairs,
+    -                       parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+40  +     return json.loads(
+41  +         path.read_text(),
+42  +         object_pairs_hook=unique_pairs,
+43  +         parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)),
+44  +     )
+45  |
+46  |
+47  | def resolve(source):
+    -     path = Path(source['file_path'])
+48  +     path = Path(source["file_path"])
+49  |     if str(path) not in cache:
+50  |         cache[str(path)] = strict_load(path)
+51  |     value = cache[str(path)]
+    -     pointer = source['json_pointer']
+52  +     pointer = source["json_pointer"]
+53  |     if pointer:
+    -         for part in pointer.lstrip('/').split('/'):
+    -             part = part.replace('~1', '/').replace('~0', '~')
+54  +         for part in pointer.lstrip("/").split("/"):
+55  +             part = part.replace("~1", "/").replace("~0", "~")
+56  |             value = value[int(part)] if isinstance(value, list) else value[part]
+57  |     return value
+58  |
+59  |
+    - def walk(value, path=''):
+60  + def walk(value, path=""):
+61  |     yield path, value
+62  |     if isinstance(value, dict):
+63  |         for key, item in value.items():
+    -             yield from walk(item, path + '/' + key)
+64  +             yield from walk(item, path + "/" + key)
+65  |     elif isinstance(value, list):
+66  |         for i, item in enumerate(value):
+    -             yield from walk(item, path + '/' + str(i))
+67  +             yield from walk(item, path + "/" + str(i))
+68  |
+69  |
+70  | doc = strict_load(DOCUMENT_PATH)
+    - required = {'schema_version', 'compared_at', 'source_packages', 'connector_matches',
+    -             'findings', 'gaps', 'decisions_required'}
+    - check('Required JSON fields', required.issubset(doc))
+    - check('Timestamp', datetime.fromisoformat(doc['compared_at']).tzinfo is not None)
+    - check('Declared local-only scope', doc['scope']['productive_tests'] == 0
+    -       and doc['scope']['provider_calls'] == 0
+    -       and doc['scope']['workflow_executions'] == 0
+    -       and doc['scope']['future_implementation_authorized'] is False)
+71  + required = {
+72  +     "schema_version",
+73  +     "compared_at",
+74  +     "source_packages",
+75  +     "connector_matches",
+76  +     "findings",
+77  +     "gaps",
+78  +     "decisions_required",
+79  + }
+80  + check("Required JSON fields", required.issubset(doc))
+81  + check("Timestamp", datetime.fromisoformat(doc["compared_at"]).tzinfo is not None)
+82  + check(
+83  +     "Declared local-only scope",
+84  +     doc["scope"]["productive_tests"] == 0
+85  +     and doc["scope"]["provider_calls"] == 0
+86  +     and doc["scope"]["workflow_executions"] == 0
+87  +     and doc["scope"]["future_implementation_authorized"] is False,
+88  + )
+89  |
+90  | source_integrity = []
+    - for package in doc['source_packages']:
+    -     manifest = Path(package['manifest_path'])
+    -     check(f'{package["namespace"]} manifest unchanged',
+    -           digest(manifest) == package['manifest_sha256_at_comparison'])
+    -     for row in package['integrity']:
+    -         path = Path(row['path'])
+91  + for package in doc["source_packages"]:
+92  +     manifest = Path(package["manifest_path"])
+93  +     check(
+94  +         f"{package['namespace']} manifest unchanged",
+95  +         digest(manifest) == package["manifest_sha256_at_comparison"],
+96  +     )
+97  +     for row in package["integrity"]:
+98  +         path = Path(row["path"])
+99  |         exists = path.is_file()
+100 |         actual_sha = digest(path) if exists else None
+101 |         actual_size = path.stat().st_size if exists else None
+    -         ok = exists and actual_sha == row['expected_sha256'] and actual_size == row['expected_size_bytes']
+    -         check('Source integrity: ' + str(path), ok)
+    -         source_integrity.append({'namespace': package['namespace'], 'path': str(path),
+    -                                  'sha256': actual_sha, 'size_bytes': actual_size,
+    -                                  'status': 'PASS' if ok else 'FAIL'})
+    - for row in doc['user_change_preservation_baseline']:
+    -     check('Existing user change preserved: ' + row['path'], digest(Path(row['path'])) == row['sha256'])
+102 +         ok = (
+103 +             exists
+104 +             and actual_sha == row["expected_sha256"]
+105 +             and actual_size == row["expected_size_bytes"]
+106 +         )
+107 +         check("Source integrity: " + str(path), ok)
+108 +         source_integrity.append(
+109 +             {
+110 +                 "namespace": package["namespace"],
+111 +                 "path": str(path),
+112 +                 "sha256": actual_sha,
+113 +                 "size_bytes": actual_size,
+114 +                 "status": "PASS" if ok else "FAIL",
+115 +             }
+116 +         )
+117 + for row in doc["user_change_preservation_baseline"]:
+118 +     check(
+119 +         "Existing user change preserved: " + row["path"],
+120 +         digest(Path(row["path"])) == row["sha256"],
+121 +     )
+122 |
+    - registry = doc['source_ref_registry']
+123 + registry = doc["source_ref_registry"]
+124 | for ref, source in registry.items():
+125 |     try:
+126 |         obj = resolve(source)
+    -         check('Source ID: ' + ref, obj.get('connector_id', obj.get('evidence_id',
+    -               obj.get('finding_id', obj.get('gap_id', obj.get('component_id'))))) == source['original_id'])
+127 +         check(
+128 +             "Source ID: " + ref,
+129 +             obj.get(
+130 +                 "connector_id",
+131 +                 obj.get(
+132 +                     "evidence_id",
+133 +                     obj.get("finding_id", obj.get("gap_id", obj.get("component_id"))),
+134 +                 ),
+135 +             )
+136 +             == source["original_id"],
+137 +         )
+138 |     except (OSError, KeyError, IndexError, ValueError, TypeError):
+    -         check('Source ID: ' + ref, False)
+139 +         check("Source ID: " + ref, False)
+140 |
+141 | all_comparison_ids = set()
+    - for collection, key in [('connector_matches', 'match_id'), ('findings', 'finding_id'),
+    -                         ('gaps', 'gap_id'), ('decisions_required', 'decision_id')]:
+142 + for collection, key in [
+143 +     ("connector_matches", "match_id"),
+144 +     ("findings", "finding_id"),
+145 +     ("gaps", "gap_id"),
+146 +     ("decisions_required", "decision_id"),
+147 + ]:
+148 |     ids = [x[key] for x in doc[collection]]
+    -     check(collection + ' unique IDs', len(ids) == len(set(ids)))
+149 +     check(collection + " unique IDs", len(ids) == len(set(ids)))
+150 |     all_comparison_ids.update(ids)
+151 |
+152 | covered_fields = set()
+153 | for path, value in walk(doc):
+    -     if isinstance(value, dict) and 'file_path' in value and 'json_pointer' in value:
+154 +     if isinstance(value, dict) and "file_path" in value and "json_pointer" in value:
+155 |         try:
+156 |             resolved_pointer = resolve(value)
+    -             check('JSON pointer: ' + path,
+    -                   'node_name' not in value or resolved_pointer.get('name') == value['node_name'])
+157 +             check(
+158 +                 "JSON pointer: " + path,
+159 +                 "node_name" not in value
+160 +                 or resolved_pointer.get("name") == value["node_name"],
+161 +             )
+162 |         except (OSError, KeyError, IndexError, ValueError, TypeError):
+    -             check('JSON pointer: ' + path, False)
+    -     if isinstance(value, dict) and 'source_ref' in value:
+163 +             check("JSON pointer: " + path, False)
+164 +     if isinstance(value, dict) and "source_ref" in value:
+165 |         try:
+    -             resolved = resolve(value['source_ref'])
+    -             if 'original_spec' in value:
+    -                 check('Original field spec: ' + path, resolved == value['original_spec'])
+    -             if 'original_question' in value:
+    -                 check('Original question: ' + path, resolved == value['original_question'])
+    -             if 'original_object' in value:
+    -                 check('Original question object: ' + path, resolved == value['original_object'])
+    -             if '/field_comparisons/' in path and re.search(r'/(?:request_fields|response_fields)/\d+$', value['source_ref']['json_pointer']):
+    -                 covered_fields.add((value['source_ref']['file_path'], value['source_ref']['json_pointer']))
+166 +             resolved = resolve(value["source_ref"])
+167 +             if "original_spec" in value:
+168 +                 check(
+169 +                     "Original field spec: " + path, resolved == value["original_spec"]
+170 +                 )
+171 +             if "original_question" in value:
+172 +                 check(
+173 +                     "Original question: " + path, resolved == value["original_question"]
+174 +                 )
+175 +             if "original_object" in value:
+176 +                 check(
+177 +                     "Original question object: " + path,
+178 +                     resolved == value["original_object"],
+179 +                 )
+180 +             if "/field_comparisons/" in path and re.search(
+181 +                 r"/(?:request_fields|response_fields)/\d+$",
+182 +                 value["source_ref"]["json_pointer"],
+183 +             ):
+184 +                 covered_fields.add(
+185 +                     (
+186 +                         value["source_ref"]["file_path"],
+187 +                         value["source_ref"]["json_pointer"],
+188 +                     )
+189 +                 )
+190 |         except (OSError, KeyError, IndexError, ValueError, TypeError):
+    -             check('Source pointer: ' + path, False)
+191 +             check("Source pointer: " + path, False)
+192 |     if isinstance(value, str):
+    -         for ref in re.findall(r'\b(?:LK|N8N):(?:[CEFG]-\d+|HG-\d+)\b', value):
+    -             check('Namespaced reference: ' + ref, ref in registry)
+    -         for ref in re.findall(r'\bR-[MFGD]-\d{2,3}\b', value):
+    -             check('Comparison reference: ' + ref, ref in all_comparison_ids)
+193 +         for ref in re.findall(r"\b(?:LK|N8N):(?:[CEFG]-\d+|HG-\d+)\b", value):
+194 +             check("Namespaced reference: " + ref, ref in registry)
+195 +         for ref in re.findall(r"\bR-[MFGD]-\d{2,3}\b", value):
+196 +             check("Comparison reference: " + ref, ref in all_comparison_ids)
+197 |
+198 | unique_matched_connectors = set()
+    - for match in doc['connector_matches']:
+    -     check('Both original connector IDs: ' + match['match_id'],
+    -           match['livekit_ref'] == 'LK:' + match['livekit_original_id']
+    -           and match['n8n_ref'] == 'N8N:' + match['n8n_original_id'])
+    -     check('Both evidence sides: ' + match['match_id'],
+    -           any(r.startswith('LK:') for r in match['evidence_refs'])
+    -           and any(r.startswith('N8N:') for r in match['evidence_refs']))
+    -     for ref in (match['livekit_ref'], match['n8n_ref']):
+199 + for match in doc["connector_matches"]:
+200 +     check(
+201 +         "Both original connector IDs: " + match["match_id"],
+202 +         match["livekit_ref"] == "LK:" + match["livekit_original_id"]
+203 +         and match["n8n_ref"] == "N8N:" + match["n8n_original_id"],
+204 +     )
+205 +     check(
+206 +         "Both evidence sides: " + match["match_id"],
+207 +         any(r.startswith("LK:") for r in match["evidence_refs"])
+208 +         and any(r.startswith("N8N:") for r in match["evidence_refs"]),
+209 +     )
+210 +     for ref in (match["livekit_ref"], match["n8n_ref"]):
+211 |         unique_matched_connectors.add(ref)
+212 |         c = resolve(registry[ref])
+    -         for section in ('request_fields', 'response_fields'):
+213 +         for section in ("request_fields", "response_fields"):
+214 |             for index in range(len(c[section])):
+    -                 location = (registry[ref]['file_path'], registry[ref]['json_pointer'] + f'/{section}/{index}')
+    -                 check('Compared field coverage: ' + ref + f'/{section}/{index}', location in covered_fields)
+    - all_source_connectors = {ref for ref in registry if re.fullmatch(r'(LK|N8N):C-\d+', ref)}
+    - accounted = unique_matched_connectors | {x['connector_ref'] for x in doc['unmatched_connectors']}
+    - check('All 39 original connectors accounted for', accounted == all_source_connectors and len(accounted) == 39)
+215 +                 location = (
+216 +                     registry[ref]["file_path"],
+217 +                     registry[ref]["json_pointer"] + f"/{section}/{index}",
+218 +                 )
+219 +                 check(
+220 +                     "Compared field coverage: " + ref + f"/{section}/{index}",
+221 +                     location in covered_fields,
+222 +                 )
+223 + all_source_connectors = {
+224 +     ref for ref in registry if re.fullmatch(r"(LK|N8N):C-\d+", ref)
+225 + }
+226 + accounted = unique_matched_connectors | {
+227 +     x["connector_ref"] for x in doc["unmatched_connectors"]
+228 + }
+229 + check(
+230 +     "All 39 original connectors accounted for",
+231 +     accounted == all_source_connectors and len(accounted) == 39,
+232 + )
+233 |
+    - for row in doc['original_gap_register'] + doc['original_finding_register']:
+    -     check('Original register object unchanged: ' + row['original_ref'],
+    -           resolve(registry[row['original_ref']]) == row['original_object'])
+    - check('All 22 original audit/handover gaps preserved', len(doc['original_gap_register']) == 22)
+    - check('All 27 original findings preserved', len(doc['original_finding_register']) == 27)
+    - check('Decisions not silently approved', all(d['decided_option'] is None and d['approved_by'] is None for d in doc['decisions_required']))
+    - check('No fixes claimed', all(f['implemented'] is False and f['implementation_approval'] is None for f in doc['findings']))
+234 + for row in doc["original_gap_register"] + doc["original_finding_register"]:
+235 +     check(
+236 +         "Original register object unchanged: " + row["original_ref"],
+237 +         resolve(registry[row["original_ref"]]) == row["original_object"],
+238 +     )
+239 + check(
+240 +     "All 22 original audit/handover gaps preserved",
+241 +     len(doc["original_gap_register"]) == 22,
+242 + )
+243 + check("All 27 original findings preserved", len(doc["original_finding_register"]) == 27)
+244 + check(
+245 +     "Decisions not silently approved",
+246 +     all(
+247 +         d["decided_option"] is None and d["approved_by"] is None
+248 +         for d in doc["decisions_required"]
+249 +     ),
+250 + )
+251 + check(
+252 +     "No fixes claimed",
+253 +     all(
+254 +         f["implemented"] is False and f["implementation_approval"] is None
+255 +         for f in doc["findings"]
+256 +     ),
+257 + )
+258 |
+259 | markdown_links = 0
+    - for path in (HERE / 'COMPARISON.md', HERE / 'NEXT_STEPS.md'):
+260 + for path in (HERE / "COMPARISON.md", HERE / "NEXT_STEPS.md"):
+261 |     content = path.read_text()
+    -     check('Nonempty document: ' + path.name, len(content.split()) > 100)
+    -     for target in re.findall(r'\[[^\]]+\]\(<?([^\n]+?)>?\)', content):
+    -         target = unquote(target.strip('<>'))
+    -         if re.match(r'^[a-z]+://', target):
+    -             check('Local-only document link: ' + path.name, False, target)
+262 +     check("Nonempty document: " + path.name, len(content.split()) > 100)
+263 +     for target in re.findall(r"\[[^\]]+\]\(<?([^\n]+?)>?\)", content):
+264 +         target = unquote(target.strip("<>"))
+265 +         if re.match(r"^[a-z]+://", target):
+266 +             check("Local-only document link: " + path.name, False, target)
+267 |             continue
+    -         linked = Path(target.split('#', 1)[0])
+268 +         linked = Path(target.split("#", 1)[0])
+269 |         if not linked.is_absolute():
+270 |             linked = path.parent / linked
+271 |         markdown_links += 1
+    -         check('Local link: ' + str(linked), linked.is_file() or linked == REPORT_PATH)
+    -     for ref in re.findall(r'\b(?:LK|N8N):(?:[CEFG]-\d+|HG-\d+)\b', content):
+    -         check('Markdown source reference: ' + ref, ref in registry)
+    -     for ref in re.findall(r'\bR-[MFGD]-\d{2,3}\b', content):
+    -         check('Markdown comparison reference: ' + ref, ref in all_comparison_ids)
+    -     check('Markdown trailing whitespace: ' + path.name,
+    -           all(line.rstrip() == line for line in content.splitlines()))
+272 +         check("Local link: " + str(linked), linked.is_file() or linked == REPORT_PATH)
+273 +     for ref in re.findall(r"\b(?:LK|N8N):(?:[CEFG]-\d+|HG-\d+)\b", content):
+274 +         check("Markdown source reference: " + ref, ref in registry)
+275 +     for ref in re.findall(r"\bR-[MFGD]-\d{2,3}\b", content):
+276 +         check("Markdown comparison reference: " + ref, ref in all_comparison_ids)
+277 +     check(
+278 +         "Markdown trailing whitespace: " + path.name,
+279 +         all(line.rstrip() == line for line in content.splitlines()),
+280 +     )
+281 |
+282 | secret_patterns = {
+    -     'JWT value': r'\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}',
+    -     'API key value': r'\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}',
+    -     'Private key': r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
+    -     'Unredacted E164-like value': r'(?<!\w)\+[1-9][0-9]{7,14}\b',
+283 +     "JWT value": r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}",
+284 +     "API key value": r"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}",
+285 +     "Private key": r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+286 +     "Unredacted E164-like value": r"(?<!\w)\+[1-9][0-9]{7,14}\b",
+287 | }
+    - for name in ('COMPARISON.md', 'NEXT_STEPS.md', 'RECONCILIATION.json'):
+    -     content = (HERE/name).read_text()
+288 + for name in ("COMPARISON.md", "NEXT_STEPS.md", "RECONCILIATION.json"):
+289 +     content = (HERE / name).read_text()
+290 |     for label, pattern in secret_patterns.items():
+    -         check('Redaction scan: ' + name + ': ' + label, re.search(pattern, content) is None)
+    -     check('No raw transcript fields: ' + name,
+    -           re.search(r'"(?:transcript|chat_history|session_history)"\s*:', content) is None)
+291 +         check(
+292 +             "Redaction scan: " + name + ": " + label,
+293 +             re.search(pattern, content) is None,
+294 +         )
+295 +     check(
+296 +         "No raw transcript fields: " + name,
+297 +         re.search(r'"(?:transcript|chat_history|session_history)"\s*:', content)
+298 +         is None,
+299 +     )
+300 |
+    - outputs = [{'path': str(HERE/name), 'size_bytes': (HERE/name).stat().st_size,
+    -             'sha256': digest(HERE/name)}
+    -            for name in ('COMPARISON.md', 'RECONCILIATION.json', 'NEXT_STEPS.md', 'VERIFY_LOCAL.py')]
+    - report = {'schema_version': '1.0.0', 'checked_at': datetime.now(timezone.utc).isoformat(),
+    -           'artifact_checks_status': 'PASS' if not errors else 'FAIL',
+    -           'overall_assessment': 'PASS_WITH_GAPS' if not errors else 'FAIL',
+    -           'checks_count': len(checks), 'failures': errors,
+    -           'source_files_checked': len(source_integrity), 'manifests_checked': 2,
+    -           'user_changed_files_preserved': len(doc['user_change_preservation_baseline']),
+    -           'matched_pairs': len(doc['connector_matches']),
+    -           'field_comparison_rows': sum(len(m['field_comparisons']) for m in doc['connector_matches']),
+    -           'unique_original_field_specs_checked': len(covered_fields),
+    -           'all_original_connectors_accounted_for': len(accounted),
+    -           'markdown_links_checked': markdown_links, 'source_integrity': source_integrity,
+    -           'output_integrity': outputs, 'checks': checks,
+    -           'redaction_review': 'Only source references, field names/types, non-secret resource IDs, technical findings and proposed acceptance criteria copied. No customer records, secret values or raw transcripts added. Pattern checks supplement manual review; not a general PII proof.',
+    -           'product_acceptance': 'NOT_ASSESSED',
+    -           'intentional_gaps': ['No new live-state refresh', 'No workflow/provider/SIP/calendar tests',
+    -                                'No product code repair or test run', 'No production acceptance'],
+    -           'side_effects': 'Wrote only this local VALIDATION.json; read package and source artifact files.'}
+    - REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+    - print(json.dumps({k: report[k] for k in ('artifact_checks_status', 'overall_assessment',
+    -                   'checks_count', 'failures', 'source_files_checked', 'manifests_checked',
+    -                   'matched_pairs', 'field_comparison_rows', 'all_original_connectors_accounted_for',
+    -                   'markdown_links_checked')}, ensure_ascii=False))
+301 + outputs = [
+302 +     {
+303 +         "path": str(HERE / name),
+304 +         "size_bytes": (HERE / name).stat().st_size,
+305 +         "sha256": digest(HERE / name),
+306 +     }
+307 +     for name in (
+308 +         "COMPARISON.md",
+309 +         "RECONCILIATION.json",
+310 +         "NEXT_STEPS.md",
+311 +         "VERIFY_LOCAL.py",
+312 +     )
+313 + ]
+314 + report = {
+315 +     "schema_version": "1.0.0",
+316 +     "checked_at": datetime.now(timezone.utc).isoformat(),
+317 +     "artifact_checks_status": "PASS" if not errors else "FAIL",
+318 +     "overall_assessment": "PASS_WITH_GAPS" if not errors else "FAIL",
+319 +     "checks_count": len(checks),
+320 +     "failures": errors,
+321 +     "source_files_checked": len(source_integrity),
+322 +     "manifests_checked": 2,
+323 +     "user_changed_files_preserved": len(doc["user_change_preservation_baseline"]),
+324 +     "matched_pairs": len(doc["connector_matches"]),
+325 +     "field_comparison_rows": sum(
+326 +         len(m["field_comparisons"]) for m in doc["connector_matches"]
+327 +     ),
+328 +     "unique_original_field_specs_checked": len(covered_fields),
+329 +     "all_original_connectors_accounted_for": len(accounted),
+330 +     "markdown_links_checked": markdown_links,
+331 +     "source_integrity": source_integrity,
+332 +     "output_integrity": outputs,
+333 +     "checks": checks,
+334 +     "redaction_review": "Only source references, field names/types, non-secret resource IDs, technical findings and proposed acceptance criteria copied. No customer records, secret values or raw transcripts added. Pattern checks supplement manual review; not a general PII proof.",
+335 +     "product_acceptance": "NOT_ASSESSED",
+336 +     "intentional_gaps": [
+337 +         "No new live-state refresh",
+338 +         "No workflow/provider/SIP/calendar tests",
+339 +         "No product code repair or test run",
+340 +         "No production acceptance",
+341 +     ],
+342 +     "side_effects": "Wrote only this local VALIDATION.json; read package and source artifact files.",
+343 + }
+344 + REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+345 + print(
+346 +     json.dumps(
+347 +         {
+348 +             k: report[k]
+349 +             for k in (
+350 +                 "artifact_checks_status",
+351 +                 "overall_assessment",
+352 +                 "checks_count",
+353 +                 "failures",
+354 +                 "source_files_checked",
+355 +                 "manifests_checked",
+356 +                 "matched_pairs",
+357 +                 "field_comparison_rows",
+358 +                 "all_original_connectors_accounted_for",
+359 +                 "markdown_links_checked",
+360 +             )
+361 +         },
+362 +         ensure_ascii=False,
+363 +     )
+364 + )
+365 | raise SystemExit(1 if errors else 0)
+    |
+
+unformatted: File would be reformatted
+   --> docs/coordination/energywarm/reports/20260909-michaela-spec-evidence/verify_baseline.py:12:17
+    |
+11  |
+    - ORIGINAL = Path('/Users/activi/Documents/ChatGPT/Livekit agent')
+    - ROOTS = {'original': ORIGINAL, 'v3': ORIGINAL.with_name('Livekit agent Simulation V3')}
+12  + ORIGINAL = Path("/Users/activi/Documents/ChatGPT/Livekit agent")
+13  + ROOTS = {"original": ORIGINAL, "v3": ORIGINAL.with_name("Livekit agent Simulation V3")}
+14  | OUT = Path(__file__).resolve().parent
+    - GUARD = ORIGINAL / 'docs/coordination/energywarm/reports/20260909-agent-comparison-evidence'
+15  + GUARD = (
+16  +     ORIGINAL / "docs/coordination/energywarm/reports/20260909-agent-comparison-evidence"
+17  + )
+18  |
+19  |
+20  | def inventory(root):
+    -     files = [root / 'pyproject.toml', root / 'uv.lock', root / 'AGENTS.md']
+    -     for directory in ('src', 'tests', 'simulations', 'scripts'):
+    -         files.extend(p for p in (root / directory).rglob('*')
+    -                      if p.is_file() and p.suffix in ('.py', '.json', '.yaml', '.yml', '.md')
+    -                      and '__pycache__' not in p.parts)
+    -     return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+    -             for p in sorted(set(files))}
+21  +     files = [root / "pyproject.toml", root / "uv.lock", root / "AGENTS.md"]
+22  +     for directory in ("src", "tests", "simulations", "scripts"):
+23  +         files.extend(
+24  +             p
+25  +             for p in (root / directory).rglob("*")
+26  +             if p.is_file()
+27  +             and p.suffix in (".py", ".json", ".yaml", ".yml", ".md")
+28  +             and "__pycache__" not in p.parts
+29  +         )
+30  +     return {
+31  +         str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+32  +         for p in sorted(set(files))
+33  +     }
+34  |
+35  |
+36  | def tasks(root):
+    -     tree = ast.parse((root / 'src/agent.py').read_text())
+    -     return {n.name: hashlib.sha256(ast.dump(n, include_attributes=False).encode()).hexdigest()
+    -             for n in tree.body if isinstance(n, ast.ClassDef) and n.name.endswith('Task')}
+37  +     tree = ast.parse((root / "src/agent.py").read_text())
+38  +     return {
+39  +         n.name: hashlib.sha256(
+40  +             ast.dump(n, include_attributes=False).encode()
+41  +         ).hexdigest()
+42  +         for n in tree.body
+43  +         if isinstance(n, ast.ClassDef) and n.name.endswith("Task")
+44  +     }
+45  |
+46  |
+47  | def main():
+    -     result = {'started_at': datetime.now(timezone.utc).isoformat(),
+    -               'scope': 'direct-user-specification; no ticket claim', 'roots': {}}
+48  +     result = {
+49  +         "started_at": datetime.now(timezone.utc).isoformat(),
+50  +         "scope": "direct-user-specification; no ticket claim",
+51  +         "roots": {},
+52  +     }
+53  |     for label, root in ROOTS.items():
+54  |         before = inventory(root)
+    -         item = {'root': str(root), 'before': before, 'tasks': tasks(root), 'checks': []}
+    -         result['roots'][label] = item
+    -         with tempfile.TemporaryDirectory(prefix='michaela-spec-') as temp:
+    -             env = {k: os.environ[k] for k in ('PATH', 'HOME', 'LANG') if k in os.environ}
+    -             env.update({'PYTHONDONTWRITEBYTECODE': '1', 'RUFF_NO_CACHE': 'true',
+    -                         'UV_CACHE_DIR': temp + '/uv', 'PYTHONPATH': str(GUARD) + ':' + str(root / 'src'),
+    -                         'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1'})
+55  +         item = {"root": str(root), "before": before, "tasks": tasks(root), "checks": []}
+56  +         result["roots"][label] = item
+57  +         with tempfile.TemporaryDirectory(prefix="michaela-spec-") as temp:
+58  +             env = {
+59  +                 k: os.environ[k] for k in ("PATH", "HOME", "LANG") if k in os.environ
+60  +             }
+61  +             env.update(
+62  +                 {
+63  +                     "PYTHONDONTWRITEBYTECODE": "1",
+64  +                     "RUFF_NO_CACHE": "true",
+65  +                     "UV_CACHE_DIR": temp + "/uv",
+66  +                     "PYTHONPATH": str(GUARD) + ":" + str(root / "src"),
+67  +                     "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+68  +                 }
+69  +             )
+70  |             commands = {
+    -                 'sdk': ['python', '-c', "import offline_guard, importlib.metadata as m, inspect, json; from livekit.agents import AgentTask, AgentSession, RunContext; from livekit.agents.beta.workflows import TaskGroup; print(json.dumps({'livekit-agents': m.version('livekit-agents'), 'TaskGroup': str(inspect.signature(TaskGroup)), 'AgentTask': str(inspect.signature(AgentTask)), 'shutdown': str(inspect.signature(AgentSession.shutdown)), 'start': str(inspect.signature(AgentSession.start)), 'disallow_interruptions': str(inspect.signature(RunContext.disallow_interruptions)), 'run': str(inspect.signature(AgentSession.run))}))"],
+    -                 'pytest': ['python', '-c', "import offline_guard, pytest; raise SystemExit(pytest.main(['-p', 'pytest_asyncio.plugin', '-p', 'no:cacheprovider', '-q', 'tests', '--basetemp', " + repr(temp + '/pytest') + ", '--junitxml', " + repr(str(OUT / (label + '-tests.xml'))) + "]))"],
+    -                 'ruff': ['ruff', 'check', '.'],
+    -                 'format': ['ruff', 'format', '--check', '.'],
+    -                 'ruff-product': ['ruff', 'check', 'src', 'tests'] + (['scripts/simulations'] if label == 'v3' else []),
+    -                 'format-product': ['ruff', 'format', '--check', 'src', 'tests'] + (['scripts/simulations'] if label == 'v3' else []),
+    -                 'repro': ['python', str(GUARD / 'repro.py')],
+71  +                 "sdk": [
+72  +                     "python",
+73  +                     "-c",
+74  +                     "import offline_guard, importlib.metadata as m, inspect, json; from livekit.agents import AgentTask, AgentSession, RunContext; from livekit.agents.beta.workflows import TaskGroup; print(json.dumps({'livekit-agents': m.version('livekit-agents'), 'TaskGroup': str(inspect.signature(TaskGroup)), 'AgentTask': str(inspect.signature(AgentTask)), 'shutdown': str(inspect.signature(AgentSession.shutdown)), 'start': str(inspect.signature(AgentSession.start)), 'disallow_interruptions': str(inspect.signature(RunContext.disallow_interruptions)), 'run': str(inspect.signature(AgentSession.run))}))",
+75  +                 ],
+76  +                 "pytest": [
+77  +                     "python",
+78  +                     "-c",
+79  +                     "import offline_guard, pytest; raise SystemExit(pytest.main(['-p', 'pytest_asyncio.plugin', '-p', 'no:cacheprovider', '-q', 'tests', '--basetemp', "
+80  +                     + repr(temp + "/pytest")
+81  +                     + ", '--junitxml', "
+82  +                     + repr(str(OUT / (label + "-tests.xml")))
+83  +                     + "]))",
+84  +                 ],
+85  +                 "ruff": ["ruff", "check", "."],
+86  +                 "format": ["ruff", "format", "--check", "."],
+87  +                 "ruff-product": ["ruff", "check", "src", "tests"]
+88  +                 + (["scripts/simulations"] if label == "v3" else []),
+89  +                 "format-product": ["ruff", "format", "--check", "src", "tests"]
+90  +                 + (["scripts/simulations"] if label == "v3" else []),
+91  +                 "repro": ["python", str(GUARD / "repro.py")],
+92  |             }
+93  |             for name, args in commands.items():
+    -                 command = ['rtk', 'proxy', 'uv', 'run', '--no-sync', '--offline'] + args
+    -                 run = subprocess.run(command, cwd=root, env=env, text=True,
+    -                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+    -                 (OUT / f'{label}-{name}.txt').write_text(run.stdout)
+    -                 item['checks'].append({'name': name, 'command': command, 'exit_code': run.returncode,
+    -                                        'at': datetime.now(timezone.utc).isoformat()})
+94  +                 command = ["rtk", "proxy", "uv", "run", "--no-sync", "--offline"] + args
+95  +                 run = subprocess.run(
+96  +                     command,
+97  +                     cwd=root,
+98  +                     env=env,
+99  +                     text=True,
+100 +                     stdout=subprocess.PIPE,
+101 +                     stderr=subprocess.STDOUT,
+102 +                     timeout=120,
+103 +                 )
+104 +                 (OUT / f"{label}-{name}.txt").write_text(run.stdout)
+105 +                 item["checks"].append(
+106 +                     {
+107 +                         "name": name,
+108 +                         "command": command,
+109 +                         "exit_code": run.returncode,
+110 +                         "at": datetime.now(timezone.utc).isoformat(),
+111 +                     }
+112 +                 )
+113 |                 print(label, name, run.returncode, flush=True)
+    -         item['after'] = inventory(root)
+    -         item['source_preservation'] = 'PASS' if before == item['after'] else 'FAIL'
+    -     result['tasks_identical'] = result['roots']['original']['tasks'] == result['roots']['v3']['tasks']
+    -     result['finished_at'] = datetime.now(timezone.utc).isoformat()
+    -     (OUT / 'baseline.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+114 +         item["after"] = inventory(root)
+115 +         item["source_preservation"] = "PASS" if before == item["after"] else "FAIL"
+116 +     result["tasks_identical"] = (
+117 +         result["roots"]["original"]["tasks"] == result["roots"]["v3"]["tasks"]
+118 +     )
+119 +     result["finished_at"] = datetime.now(timezone.utc).isoformat()
+120 +     (OUT / "baseline.json").write_text(
+121 +         json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+122 +     )
+123 |
+124 |
+    - if __name__ == '__main__':
+125 + if __name__ == "__main__":
+126 |     main()
+    |
+
+2 files would be reformatted, 185 files already formatted

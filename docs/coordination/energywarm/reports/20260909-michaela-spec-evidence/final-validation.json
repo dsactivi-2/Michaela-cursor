@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-09-09T22:17:12.828347+00:00",
+  "status": "PASS",
+  "scope": "specification structure, local links, ID inventory and product preservation; not behavioral acceptance",
+  "counts": {
+    "R": 22,
+    "AC": 47,
+    "M": 44,
+    "SV": 8
+  },
+  "local_links_checked": 63,
+  "source_preservation": {
+    "original": {
+      "files_checked": 27,
+      "changed": [],
+      "status": "PASS"
+    },
+    "v3": {
+      "files_checked": 152,
+      "changed": [],
+      "status": "PASS"
+    }
+  },
+  "errors": [],
+  "artifacts": [
+    {
+      "path": "/Users/activi/Documents/ChatGPT/Livekit agent/docs/coordination/energywarm/reports/20260909-michaela-spezifikation.md",
+      "sha256": "6d8038da04385e4c557f4fc32ad76caeae830af29d03c03fad079ead49b34c05"
+    },
+    {
+      "path": "/Users/activi/Documents/ChatGPT/Livekit agent/docs/coordination/energywarm/reports/20260909-michaela-spec-matrix.md",
+      "sha256": "9152a8914cf99c01a0c4be236ff39a509d392a3aefaf6b51c6b0c92142b2af2a"
+    },
+    {
+      "path": "/Users/activi/Documents/ChatGPT/Livekit agent/docs/coordination/energywarm/reports/20260909-michaela-spec-vertraege.md",
+      "sha256": "48b40c986b6108eef052c139520768db803ac2b4052bc81168e63e8ad2673335"
+    },
+    {
+      "path": "/Users/activi/Documents/ChatGPT/Livekit agent/docs/coordination/energywarm/reports/20260909-michaela-spec-nachweis.md",
+      "sha256": "39e2ac2629b39b37ff658556f4423a343c6fe05a609c913e2d10c3cc05874cbf"
+    }
+  ]
+}

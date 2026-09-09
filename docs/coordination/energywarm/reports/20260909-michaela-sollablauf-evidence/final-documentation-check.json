@@ -1,0 +1,143 @@
+{
+  "checked_at_utc": "2026-09-09T21:34:56.478671+00:00",
+  "status": "PASS",
+  "source_manifest_checks": [
+    {
+      "project": "original",
+      "path": "src/agent.py",
+      "unchanged": true,
+      "sha256": "6cda0192f74bfe4e2c152cbc2d13e751974e1286578d8817d12fcf46f7efe28f"
+    },
+    {
+      "project": "original",
+      "path": "src/michaela/__init__.py",
+      "unchanged": true,
+      "sha256": "89c4c7896d6be45aad30b8ab4dad3b4903448ee9239a0e2f23fe97c1aeb55573"
+    },
+    {
+      "project": "original",
+      "path": "src/michaela/backend.py",
+      "unchanged": true,
+      "sha256": "afb5cfa81d052fe7a679caf58442fd0237d07d1adbefbf016e5263569a904f4a"
+    },
+    {
+      "project": "original",
+      "path": "src/michaela/config.py",
+      "unchanged": true,
+      "sha256": "3c54cac8c6367938f23fcf255fb72d8a82e0bd050f937b6c2684b5a0e1a9681d"
+    },
+    {
+      "project": "original",
+      "path": "src/michaela/events.py",
+      "unchanged": true,
+      "sha256": "3a4e14fd184a7f0d0ec4492c9893a7c64554ec580af295a0e15ed2cc0241c636"
+    },
+    {
+      "project": "original",
+      "path": "src/michaela/plan.py",
+      "unchanged": true,
+      "sha256": "43719e0a96e2174c970100bdb1a275bad310dfb8494022efa84b683371541500"
+    },
+    {
+      "project": "original",
+      "path": "src/michaela/result.py",
+      "unchanged": true,
+      "sha256": "ee139a8f425e12d5ee5a505dd72cab51bfc32ab2d3b50b0eb8f8cf14a444bdb8"
+    },
+    {
+      "project": "original",
+      "path": "src/michaela/state.py",
+      "unchanged": true,
+      "sha256": "b189eae10cb287ec571e4bd97a6cd4bfec9307e06289e2f1eb624ae30c5ca8fc"
+    },
+    {
+      "project": "original",
+      "path": "uv.lock",
+      "unchanged": true,
+      "sha256": "85149eef5b4df65c1609fd58537d22199f91574ebfc1df02ca2c3062816468f8"
+    },
+    {
+      "project": "original",
+      "path": "pyproject.toml",
+      "unchanged": true,
+      "sha256": "6c2f5c801bbd8e3af9861d3d9f6098026e5c5bd85f8403ebb052d5a03e00d55f"
+    },
+    {
+      "project": "v3",
+      "path": "src/agent.py",
+      "unchanged": true,
+      "sha256": "e01a76290ace4fd98a9e2a857ab39dfcce8cfcdea22db43119031c0fabeb7555"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/__init__.py",
+      "unchanged": true,
+      "sha256": "89c4c7896d6be45aad30b8ab4dad3b4903448ee9239a0e2f23fe97c1aeb55573"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/backend.py",
+      "unchanged": true,
+      "sha256": "afb5cfa81d052fe7a679caf58442fd0237d07d1adbefbf016e5263569a904f4a"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/call_control.py",
+      "unchanged": true,
+      "sha256": "697e9f952fb88bc003ff7e8a8957c17ff9487ad6a677a4329805255186355a36"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/config.py",
+      "unchanged": true,
+      "sha256": "3c54cac8c6367938f23fcf255fb72d8a82e0bd050f937b6c2684b5a0e1a9681d"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/events.py",
+      "unchanged": true,
+      "sha256": "3a4e14fd184a7f0d0ec4492c9893a7c64554ec580af295a0e15ed2cc0241c636"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/plan.py",
+      "unchanged": true,
+      "sha256": "43719e0a96e2174c970100bdb1a275bad310dfb8494022efa84b683371541500"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/result.py",
+      "unchanged": true,
+      "sha256": "ee139a8f425e12d5ee5a505dd72cab51bfc32ab2d3b50b0eb8f8cf14a444bdb8"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/simulation.py",
+      "unchanged": true,
+      "sha256": "26a333c086af4c27cf3d6f8c7a7d3a76b0afd5d6819a9333ac44d7fa3c4bbc0b"
+    },
+    {
+      "project": "v3",
+      "path": "src/michaela/state.py",
+      "unchanged": true,
+      "sha256": "9f188bd312ddfda5751d8d2f770c54b0d6cd25371eb999d5e1a40b531fde79eb"
+    },
+    {
+      "project": "v3",
+      "path": "uv.lock",
+      "unchanged": true,
+      "sha256": "d903912c5474fd8de0bf1a6d96013b534bfca64d39ed016a13e8e548b241925c"
+    },
+    {
+      "project": "v3",
+      "path": "pyproject.toml",
+      "unchanged": true,
+      "sha256": "d6a6a4cdf3c3bdaec830e4c5ea5c703123ecdd64989f7bc14fe71278f2c690af"
+    }
+  ],
+  "task_classes_equal": 16,
+  "confirmed_question_items": 10,
+  "open_business_questions": 0,
+  "overall_acceptance": "pending",
+  "scope": "Documentation verification and read-only source comparison; no new test run or external action."
+}
